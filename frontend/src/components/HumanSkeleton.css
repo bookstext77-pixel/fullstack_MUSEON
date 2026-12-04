@@ -1,0 +1,306 @@
+
+.skeleton-experience {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(270px, 0.8fr);
+    gap: 22px;
+    width: 100%;
+    color: #fff;
+    align-items: stretch;
+}
+
+.anatomy-main,
+.anatomy-info-panel {
+    min-width: 0;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #12172d, #090d1d);
+}
+
+.anatomy-main {
+    padding: 20px;
+}
+
+.anatomy-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.anatomy-eyebrow,
+.info-label {
+    display: block;
+    color: #a78bfa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.anatomy-toolbar h2 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.sex-switch {
+    display: flex;
+    gap: 5px;
+    padding: 4px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 30px;
+    background: #090d1d;
+}
+
+.sex-switch button {
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 20px;
+    background: transparent;
+    color: #a7a8c4;
+    font-size: 12px;
+}
+
+.sex-switch button.active {
+    color: #fff;
+    background: #7045ce;
+}
+
+.anatomy-viewer {
+    position: relative;
+    height: 540px;
+    overflow: hidden;
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    border-radius: 16px;
+    background: #090d1d;
+}
+
+.anatomy-viewer canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+.viewer-instructions {
+    position: absolute;
+    bottom: 13px;
+    left: 10px;
+    right: 10px;
+    text-align: center;
+    color: #9295b5;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    pointer-events: none;
+}
+
+.anatomy-layer-panel {
+    margin-top: 20px;
+}
+
+.layer-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.layer-heading > span,
+.legend-title {
+    color: #a78bfa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.layer-heading div {
+    display: flex;
+    gap: 12px;
+}
+
+.layer-heading button {
+    border: 0;
+    background: transparent;
+    color: #b7a1ff;
+    font-size: 11px;
+}
+
+.anatomy-system-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.system-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid rgba(167, 139, 250, 0.17);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #aeb0ca;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.system-chip:hover,
+.system-chip.selected {
+    border-color: rgba(167, 139, 250, 0.65);
+    background: rgba(124, 87, 220, 0.16);
+    color: #fff;
+}
+
+.system-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.anatomy-info-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    min-height: 540px;
+}
+
+.selected-category {
+    display: inline-block;
+    width: fit-content;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 20px;
+    color: #c4b5fd;
+    font-size: 10px;
+}
+
+.anatomy-info-panel h2 {
+    margin-bottom: 14px;
+    font-size: 25px;
+    line-height: 1.3;
+}
+
+.anatomy-info-panel > p {
+    color: #b5b7cf;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.anatomy-info-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    margin: 35px 0 20px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 16px;
+    background: rgba(139, 92, 246, 0.15);
+    color: #c4b5fd;
+    font-size: 26px;
+}
+
+.selection-status {
+    width: fit-content;
+    margin-top: 25px;
+    padding: 10px 12px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 20px;
+    color: #c4b5fd;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.anatomy-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.anatomy-detail-row span {
+    color: #8588a8;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.anatomy-detail-row strong {
+    color: #e3defd;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.clear-selection {
+    width: fit-content;
+    margin-top: 18px;
+    padding: 9px 13px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 20px;
+    background: transparent;
+    color: #c4b5fd;
+    font-size: 11px;
+}
+
+.anatomy-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.anatomy-legend p {
+    color: #999bb8;
+    font-size: 11px;
+}
+
+.anatomy-attribution {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #777b99;
+    font-size: 9px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 950px) {
+    .skeleton-experience {
+        grid-template-columns: 1fr;
+    }
+
+    .anatomy-info-panel {
+        min-height: 350px;
+    }
+
+    .anatomy-legend {
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .anatomy-main {
+        padding: 12px;
+    }
+
+    .anatomy-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .anatomy-toolbar h2 {
+        font-size: 19px;
+    }
+
+    .anatomy-viewer {
+        height: 430px;
+    }
+
+    .anatomy-info-panel {
+        padding: 20px;
+    }
+}
