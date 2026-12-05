@@ -1,7 +1,6 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
+import { GoogleLogin } from "@react-oauth/google";
 import API from "../services/api";
 import "../App.css";
 
@@ -109,141 +108,137 @@ function Register() {
     };
 
     return (
-        <GoogleOAuthProvider
-            clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
-        >
-            <div className="auth-page">
+        <div className="auth-page">
 
-                <div className="auth-glow glow-one"></div>
-                <div className="auth-glow glow-two"></div>
+            <div className="auth-glow glow-one"></div>
+            <div className="auth-glow glow-two"></div>
 
-                <div className="auth-container">
+            <div className="auth-container">
 
-                    <div className="brand">
-                        <div className="brand-icon">M</div>
-                        <h1>MUSEON</h1>
+                <div className="brand">
+                    <div className="brand-icon">M</div>
+                    <h1>MUSEON</h1>
+                </div>
+
+                <div className="auth-card">
+
+                    <div className="auth-heading">
+                        <span className="welcome-tag">
+                            BEGIN YOUR JOURNEY
+                        </span>
+
+                        <h2>Create Account</h2>
+
+                        <p>
+                            Join MUSEON and discover a new way
+                            to learn and explore.
+                        </p>
                     </div>
 
-                    <div className="auth-card">
+                    <form
+                        className="auth-form"
+                        onSubmit={handleRegister}
+                    >
 
-                        <div className="auth-heading">
-                            <span className="welcome-tag">
-                                BEGIN YOUR JOURNEY
-                            </span>
+                        <div className="form-group">
+                            <label>Full Name</label>
 
-                            <h2>Create Account</h2>
-
-                            <p>
-                                Join MUSEON and discover a new way
-                                to learn and explore.
-                            </p>
-                        </div>
-
-                        <form
-                            className="auth-form"
-                            onSubmit={handleRegister}
-                        >
-
-                            <div className="form-group">
-                                <label>Full Name</label>
-
-                                <input
-                                    type="text"
-                                    name="name"
-                                    placeholder="Enter your full name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-
-                            <div className="form-group">
-                                <label>Email Address</label>
-
-                                <input
-                                    type="email"
-                                    name="email"
-                                    placeholder="Enter your email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-
-                            <div className="form-group">
-                                <label>Password</label>
-
-                                <input
-                                    type="password"
-                                    name="password"
-                                    placeholder="Create a password"
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    minLength="6"
-                                    required
-                                />
-                            </div>
-
-                            <div className="form-group">
-                                <label>Confirm Password</label>
-
-                                <input
-                                    type="password"
-                                    name="confirmPassword"
-                                    placeholder="Confirm your password"
-                                    value={formData.confirmPassword}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-
-                            {message && (
-                                <p className="auth-message" role="status">
-                                    {message}
-                                </p>
-                            )}
-
-                            <button
-                                type="submit"
-                                className="auth-button"
-                                disabled={loading}
-                            >
-                                {loading ? "Creating Account..." : "Create Account"}
-                                <span>→</span>
-                            </button>
-
-                        </form>
-
-                        <div className="separator">
-                            <span>OR CONTINUE WITH</span>
-                        </div>
-
-                        <div className="google-login-wrapper">
-                            <GoogleLogin
-                                onSuccess={handleGoogleSuccess}
-                                onError={handleGoogleError}
-                                theme="outline"
-                                size="large"
-                                text="continue_with"
-                                shape="rectangular"
-                                width="350"
+                            <input
+                                type="text"
+                                name="name"
+                                placeholder="Enter your full name"
+                                value={formData.name}
+                                onChange={handleChange}
+                                required
                             />
                         </div>
 
-                        <p className="auth-switch">
-                            Already have an account?
-                            <Link to="/login"> Sign In</Link>
-                        </p>
+                        <div className="form-group">
+                            <label>Email Address</label>
 
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Password</label>
+
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Create a password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                minLength="6"
+                                required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Confirm Password</label>
+
+                            <input
+                                type="password"
+                                name="confirmPassword"
+                                placeholder="Confirm your password"
+                                value={formData.confirmPassword}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        {message && (
+                            <p className="auth-message" role="status">
+                                {message}
+                            </p>
+                        )}
+
+                        <button
+                            type="submit"
+                            className="auth-button"
+                            disabled={loading}
+                        >
+                            {loading ? "Creating Account..." : "Create Account"}
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div className="separator">
+                        <span>OR CONTINUE WITH</span>
                     </div>
 
-                    <p className="footer-text">
-                        © 2026 MUSEUM. Explore. Learn. Discover.
+                    <div className="google-login-wrapper">
+                        <GoogleLogin
+                            onSuccess={handleGoogleSuccess}
+                            onError={handleGoogleError}
+                            theme="outline"
+                            size="large"
+                            text="continue_with"
+                            shape="rectangular"
+                            width="350"
+                        />
+                    </div>
+
+                    <p className="auth-switch">
+                        Already have an account?
+                        <Link to="/login"> Sign In</Link>
                     </p>
 
                 </div>
+
+                <p className="footer-text">
+                    © 2026 MUSEON. Explore. Learn. Discover.
+                </p>
+
             </div>
-        </GoogleOAuthProvider>
+        </div>
     );
 }
 
